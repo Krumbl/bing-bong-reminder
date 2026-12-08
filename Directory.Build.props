@@ -1,0 +1,52 @@
+<Project>
+  <!--
+    Build settings for this mod.
+
+    Game location: defaults to C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2.
+    To use another path, copy local.props.example to local.props (gitignored) and set Sts2Path there,
+    or pass it on the command line:  dotnet build -c Release -p:Sts2Path="E:\SteamLibrary\steamapps\common\Slay the Spire 2"
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)local.props" Condition="Exists('$(MSBuildThisFileDirectory)local.props')" />
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>portable</DebugType>
+    <!-- The game ships x64 assemblies; mods build as AnyCPU. -->
+    <NoWarn>$(NoWarn);MSB3270</NoWarn>
+
+    <Sts2Path Condition="'$(Sts2Path)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2</Sts2Path>
+    <Sts2DataDir>$(Sts2Path)\data_sts2_windows_x86_64</Sts2DataDir>
+    <Sts2ModsDir>$(Sts2Path)\mods</Sts2ModsDir>
+
+    <!-- After each build the mod is staged in dist\<ModId>\ and, unless InstallToGame=false, copied into the game's mods folder. -->
+    <InstallToGame Condition="'$(InstallToGame)' == ''">true</InstallToGame>
+    <ModId Condition="'$(ModId)' == ''">$(MSBuildProjectName)</ModId>
+    <ModStageDir>$(MSBuildThisFileDirectory)dist\$(ModId)\</ModStageDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="sts2">
+      <HintPath>$(Sts2DataDir)\sts2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(Sts2DataDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GodotSharp">
+      <HintPath>$(Sts2DataDir)\GodotSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckSts2Path" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(Sts2DataDir)\sts2.dll')"
+           Text="Slay the Spire 2 not found at '$(Sts2Path)'. Set Sts2Path in local.props (see local.props.example) or pass -p:Sts2Path=&quot;...&quot;." />
+  </Target>
+</Project>

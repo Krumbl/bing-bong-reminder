@@ -1,0 +1,10 @@
+<Project>
+  <!-- Copy this file to local.props (same folder) and edit. local.props is gitignored. -->
+  <PropertyGroup>
+    <!-- REPLACE with your Slay the Spire 2 install folder if it is not C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2 -->
+    <Sts2Path>C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2</Sts2Path>
+
+    <!-- Set to false to build into dist\ only, without touching the game's mods folder. -->
+    <InstallToGame>true</InstallToGame>
+  </PropertyGroup>
+</Project>

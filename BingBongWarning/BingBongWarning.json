@@ -1,0 +1,12 @@
+{
+  "id": "BingBongWarning",
+  "name": "Bing Bong Reminder",
+  "author": "krumbl",
+  "description": "When you hold Bing Bong, cards and packs you can take on reward, event and pack screens get a ×2 tag.",
+  "version": "1.0.0",
+  "has_pck": false,
+  "has_dll": true,
+  "dependencies": [],
+  "affects_gameplay": false,
+  "min_game_version": "0.114.0"
+}

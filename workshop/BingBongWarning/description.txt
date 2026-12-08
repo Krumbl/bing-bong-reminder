@@ -1,0 +1,17 @@
+Title: Bing Bong Reminder
+
+Description (Steam BBCode, paste into workshop.json):
+
+[h1]Bing Bong Reminder[/h1]
+Bing Bong adds a copy of every card you put in your deck. This mod reminds you before you pick.
+
+[list]
+[*] A [b]×2[/b] tag on each card you can take: card rewards, event "choose a card" screens, pack choices and cards for sale in the shop
+[*] Event options and loot that add a card to your deck (curses and the Lantern Key too!) put ×2 on their preview card
+[*] Bing Bong pops up and hops above the card you're hovering, and rides the merchant's hand in the shop
+[*] Shows only when [i]your[/i] character holds Bing Bong, so it's safe in multiplayer
+[/list]
+
+Display only: it does not change the game. Code-only mod, no other mods required.
+
+Change note for 1.0.0: First release.

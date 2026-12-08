@@ -1,0 +1,11 @@
+bin/
+obj/
+dist/
+.vs/
+.idea/
+*.user
+local.props
+# staged by tools/package-workshop.ps1; rebuilt on every package
+workshop/*/content/
+mod-uploader.log
+# keep workshop/*/mod_id.txt and workshop.json in git: they tie the folder to the Workshop item

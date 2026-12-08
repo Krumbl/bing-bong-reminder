@@ -1,0 +1,24 @@
+<Project>
+  <!-- Stage the mod (dll + manifest + assets) into dist\<ModId>\, then copy it into <game>\mods\<ModId>\. -->
+  <Target Name="StageMod" AfterTargets="Build">
+    <ItemGroup>
+      <_ModFile Include="$(TargetPath)" />
+      <_ModFile Include="$(TargetDir)$(TargetName).pdb" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+      <_ModFile Include="$(MSBuildProjectDirectory)\$(ModId).json" />
+    </ItemGroup>
+    <RemoveDir Directories="$(ModStageDir)" />
+    <Copy SourceFiles="@(_ModFile)" DestinationFolder="$(ModStageDir)" />
+    <Copy SourceFiles="@(ModAsset)" DestinationFiles="@(ModAsset->'$(ModStageDir)%(TargetSubDir)\%(Filename)%(Extension)')" />
+    <Message Importance="high" Text="$(ModId): staged in $(ModStageDir)" />
+  </Target>
+
+  <Target Name="InstallMod" AfterTargets="StageMod" Condition="'$(InstallToGame)' == 'true'">
+    <ItemGroup>
+      <_Staged Include="$(ModStageDir)**\*" />
+    </ItemGroup>
+    <MakeDir Directories="$(Sts2ModsDir)\$(ModId)" />
+    <Copy SourceFiles="@(_Staged)" DestinationFiles="@(_Staged->'$(Sts2ModsDir)\$(ModId)\%(RecursiveDir)%(Filename)%(Extension)')"
+          Retries="2" RetryDelayMilliseconds="500" ContinueOnError="false" />
+    <Message Importance="high" Text="$(ModId): installed to $(Sts2ModsDir)\$(ModId)" />
+  </Target>
+</Project>

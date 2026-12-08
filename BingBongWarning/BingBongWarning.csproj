@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Shared settings (game references, staging, install) live in ..\Directory.Build.props / .targets -->
+  <PropertyGroup>
+    <AssemblyName>BingBongWarning</AssemblyName>
+    <RootNamespace>BingBongWarning</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="BingBongWarning.json" />
+  </ItemGroup>
+</Project>
