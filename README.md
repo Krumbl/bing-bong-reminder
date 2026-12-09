@@ -11,6 +11,17 @@ When *your* character holds Bing Bong:
 
 Display only (`affects_gameplay: false`), code only (no `.pck`).
 
+## Options
+
+If [ModConfig](https://steamcommunity.com/sharedfiles/filedetails/?id=3747557003) is installed, **Settings → Mods → Bing Bong Reminder** has two toggles, both on by default:
+
+| Option | What it does |
+|---|---|
+| Show ×2 tag on cards | The ×2 tag on each card |
+| Show bouncing Bing Bong | Bing Bong popping up over hovered cards, preview cards and the shop hand |
+
+Changes apply straight away, including to cards already on screen. ModConfig is optional: without it both stay on. The integration is reflection-only (no DLL reference), in `src/ModConfigBridge.cs`.
+
 ## Prerequisites
 
 - **.NET 9 SDK**. Check with `dotnet --list-sdks`; you need a `9.0.x` line. If it's missing: `winget install Microsoft.DotNet.SDK.9`

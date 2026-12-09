@@ -13,6 +13,7 @@ public static class ModEntry
     public static void Initialize()
     {
         new Harmony(HarmonyId).PatchAll(typeof(ModEntry).Assembly);
+        ModConfigBridge.DeferredRegister(); // optional: options in Settings -> Mods when ModConfig is installed
         Log.Info($"[{ModId}] loaded", 0);
     }
 }

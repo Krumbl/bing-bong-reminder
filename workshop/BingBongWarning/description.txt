@@ -12,6 +12,8 @@ Bing Bong adds a copy of every card you put in your deck. This mod reminds you b
 [*] Shows only when [i]your[/i] character holds Bing Bong, so it's safe in multiplayer
 [/list]
 
+[b]Options[/b] (optional, with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747557003]ModConfig[/url]): Settings → Mods lets you turn off the ×2 tags or the bouncing Bing Bong. Without ModConfig both are on.
+
 Display only: it does not change the game. Code-only mod, no other mods required.
 
 Change note for 1.0.0: First release.

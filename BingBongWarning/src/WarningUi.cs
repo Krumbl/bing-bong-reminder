@@ -32,12 +32,40 @@ internal static class WarningUi
     private sealed class Decoration
     {
         public Control? Hover;
-        public Node Chip = null!;
-        public Node? Mascot;
+        public Control Chip = null!;
+        public TextureRect? Mascot;
+        public Vector2 Rest;
+        public bool Dancing;      // always bouncing (event/loot preview cards), not hover-driven
+        public Tween? Dance;
         public Callable? Enter, Exit;
     }
 
     private static readonly Dictionary<ulong, Decoration> Decorations = new();
+
+    static WarningUi()
+    {
+        Settings.Changed += ApplySettings;
+    }
+
+    /// <summary>An option changed (ModConfig): update cards already on screen.</summary>
+    private static void ApplySettings()
+    {
+        foreach (var deco in Decorations.Values)
+        {
+            if (GodotObject.IsInstanceValid(deco.Chip)) deco.Chip.Visible = Settings.ShowTags;
+            if (deco.Mascot == null || !GodotObject.IsInstanceValid(deco.Mascot)) continue;
+            if (!Settings.ShowMascot)
+            {
+                deco.Dance?.Kill();
+                deco.Dance = null;
+                deco.Mascot.Visible = false;
+            }
+            else if (deco.Dancing && !deco.Mascot.Visible)
+            {
+                deco.Dance = StartDance(deco.Mascot, deco.Rest, deco.Dance);
+            }
+        }
+    }
 
     // ---------------------------------------------------------------- card rows (rewards, events, packs)
 
@@ -83,6 +111,7 @@ internal static class WarningUi
 
         var chip = Pill("×2", 24, Dark, Gold, new Vector2(58, 40), 10);
         chip.Name = ChipName;
+        chip.Visible = Settings.ShowTags; // kept (hidden) when off, so turning it back on shows it
         chip.Position = OnCard(Math.Max(0, rect.Size.X - ChipInsetFromRight), ChipOffsetTop);
         host.AddChild(chip);
 
@@ -104,16 +133,23 @@ internal static class WarningUi
             mascot.Position = rest;
             host.AddChild(mascot);
             deco.Mascot = mascot;
+            deco.Rest = rest;
+            deco.Dancing = dancing;
 
             if (dancing)
             {
-                StartDance(mascot, rest, null);
+                if (Settings.ShowMascot) deco.Dance = StartDance(mascot, rest, null);
             }
             else if (hover != null)
             {
-                Tween? dance = null;
-                deco.Enter = Callable.From(() => { dance = StartDance(mascot, rest, dance); });
-                deco.Exit = Callable.From(() => { dance = StopDance(mascot, rest, dance); });
+                deco.Enter = Callable.From(() =>
+                {
+                    if (Settings.ShowMascot) deco.Dance = StartDance(mascot, rest, deco.Dance);
+                });
+                deco.Exit = Callable.From(() =>
+                {
+                    if (mascot.Visible) deco.Dance = StopDance(mascot, rest, deco.Dance);
+                });
                 hover.Connect(Control.SignalName.MouseEntered, deco.Enter.Value);
                 hover.Connect(Control.SignalName.MouseExited, deco.Exit.Value);
                 hover.Connect(Control.SignalName.FocusEntered, deco.Enter.Value);

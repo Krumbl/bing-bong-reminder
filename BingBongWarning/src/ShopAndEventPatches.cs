@@ -190,8 +190,9 @@ internal static class HandRider
 
             // 1) Should Bing Bong be on the hand right now?
             var target = HandTarget(r.Hand);
-            bool want = target is NMerchantCard slot && GodotObject.IsInstanceValid(slot) && ShopCards.IsTagged(slot);
-            if (want) r.Slot = (NMerchantCard)target!;
+            bool onTagged = target is NMerchantCard slot && GodotObject.IsInstanceValid(slot) && ShopCards.IsTagged(slot);
+            if (onTagged) r.Slot = (NMerchantCard)target!;
+            bool want = onTagged && Settings.ShowMascot;
             if (want && !r.Riding) { r.Riding = true; r.Dance = WarningUi.StartDance(r.Pic, Rest, r.Dance); }
             else if (!want && r.Riding) { r.Riding = false; r.Dance = WarningUi.StopDance(r.Pic, Rest, r.Dance); }
 
